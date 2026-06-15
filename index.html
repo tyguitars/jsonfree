@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSON整形・フォーマット - 無料オンラインツール | JSONフリー</title>
+<meta name="description" content="JSONを瞬時に整形・検証・圧縮。無料・登録不要・ブラウザで完結。コピペするだけでJSON整形ができるオンラインツール。">
+<meta name="keywords" content="JSON,整形,フォーマット,無料,オンライン,バリデーション,圧縮,変換">
+<meta property="og:title" content="JSON整形・フォーマット - 無料 | JSONフリー">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://jsonfree.pages.dev/">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--primary:#0ea5e9;--primary-dark:#0284c7;--bg:#f0f9ff;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--error:#ef4444;--ok:#22c55e;--r:12px}
+body{font-family:-apple-system,'Hiragino Sans','Yu Gothic UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+header{background:var(--primary);color:#fff;padding:16px 24px;text-align:center}
+header h1{font-size:1.4rem;font-weight:700}
+header p{font-size:.85rem;opacity:.85;margin-top:4px}
+.container{max-width:900px;margin:0 auto;padding:24px 16px}
+.ad-slot{background:#f1f5f9;border:1px dashed var(--border);border-radius:var(--r);padding:20px;text-align:center;color:var(--muted);font-size:.78rem;margin:20px 0;min-height:90px;display:flex;align-items:center;justify-content:center}
+.card{background:var(--card);border-radius:var(--r);box-shadow:0 1px 6px rgba(0,0,0,.07);padding:24px;margin-bottom:20px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.btn{border:none;border-radius:8px;padding:10px 20px;font-size:.9rem;font-weight:600;cursor:pointer;transition:background .15s,transform .1s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:var(--primary-dark)}
+.btn-green{background:#22c55e;color:#fff}.btn-green:hover{background:#16a34a}
+.btn-gray{background:#e2e8f0;color:var(--text)}.btn-gray:hover{background:#cbd5e1}
+.btn-red{background:#ef4444;color:#fff}.btn-red:hover{background:#dc2626}
+.editor-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.editor-label{font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.status{font-size:.75rem;padding:2px 8px;border-radius:20px;font-weight:700}
+.status.ok{background:#dcfce7;color:#15803d}
+.status.err{background:#fee2e2;color:#b91c1c}
+.status.empty{background:#f1f5f9;color:var(--muted)}
+textarea{width:100%;height:400px;padding:12px;border:1.5px solid var(--border);border-radius:8px;font-size:.85rem;font-family:'Fira Code','Courier New',monospace;outline:none;resize:vertical;background:#f8fafc;color:var(--text);line-height:1.6}
+textarea:focus{border-color:var(--primary);background:#fff}
+textarea.error{border-color:var(--error)}
+.error-msg{color:var(--error);font-size:.82rem;margin-top:6px;min-height:20px;font-family:monospace}
+.indent-row{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted)}
+.indent-row select{padding:6px 10px;border:1.5px solid var(--border);border-radius:6px;font-size:.85rem;background:#fff}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.feature{text-align:center;padding:16px 10px;background:var(--card);border-radius:var(--r);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.feature .icon{font-size:1.6rem;margin-bottom:6px}
+.feature p{font-size:.78rem;color:var(--muted);line-height:1.5}
+.feature strong{display:block;font-size:.88rem;color:var(--text);margin-bottom:2px}
+.faq details{border-bottom:1px solid var(--border);padding:14px 0}
+.faq summary{font-weight:600;font-size:.9rem;cursor:pointer;list-style:none}
+.faq details p{margin-top:10px;font-size:.87rem;color:var(--muted);line-height:1.7;padding-left:14px}
+footer{text-align:center;padding:28px 16px;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border);margin-top:24px}
+footer a{color:var(--primary);text-decoration:none}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:10px 22px;border-radius:30px;font-size:.88rem;opacity:0;transition:opacity .3s;pointer-events:none;z-index:100}
+.toast.show{opacity:1}
+@media(max-width:640px){.editor-wrap{grid-template-columns:1fr}.features{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>&#123;&#125; JSONフリー - JSON整形・フォーマットツール</h1>
+  <p>無料・登録不要・ブラウザ完結 | 整形・検証・圧縮・コピー対応</p>
+</header>
+<div class="container">
+  <div class="ad-slot"><!-- Google AdSense 728x90 --><span>広告</span></div>
+
+  <div class="card">
+    <div class="btn-row">
+      <div class="indent-row">
+        インデント:
+        <select id="indent">
+          <option value="2">スペース2</option>
+          <option value="4">スペース4</option>
+          <option value="tab">タブ</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" onclick="formatJSON()">&#10003; 整形</button>
+      <button class="btn btn-gray" onclick="minifyJSON()">圧縮</button>
+      <button class="btn btn-green" onclick="copyOutput()">&#128203; コピー</button>
+      <button class="btn btn-red" onclick="clearAll()">クリア</button>
+    </div>
+
+    <div class="editor-wrap">
+      <div>
+        <div class="editor-label">
+          入力 (JSON)
+          <span id="in-status" class="status empty">待機中</span>
+        </div>
+        <textarea id="input" placeholder='{"key": "value", "array": [1,2,3]}' oninput="onInput()"></textarea>
+        <div class="error-msg" id="err-msg"></div>
+      </div>
+      <div>
+        <div class="editor-label">
+          出力 (整形済み)
+          <span id="out-status" class="status empty">—</span>
+        </div>
+        <textarea id="output" readonly placeholder="整形結果がここに表示されます"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="ad-slot"><!-- Google AdSense 336x280 --><span>広告</span></div>
+
+  <div class="features">
+    <div class="feature"><div class="icon">&#10003;</div><strong>リアルタイム検証</strong><p>入力と同時にJSON構文をチェック</p></div>
+    <div class="feature"><div class="icon">&#128203;</div><strong>ワンクリックコピー</strong><p>整形済みJSONをすぐコピー</p></div>
+    <div class="feature"><div class="icon">&#128274;</div><strong>完全ローカル処理</strong><p>データはサーバーに送信しません</p></div>
+    <div class="feature"><div class="icon">&#9881;</div><strong>インデント選択</strong><p>スペース2/4・タブから選択可</p></div>
+    <div class="feature"><div class="icon">&#128190;</div><strong>圧縮モード</strong><p>1行に圧縮してサイズ削減</p></div>
+    <div class="feature"><div class="icon">&#128247;</div><strong>スマホ対応</strong><p>PCもスマホもブラウザで使える</p></div>
+  </div>
+
+  <div class="card faq">
+    <h2 style="margin-bottom:8px;font-size:1rem">よくある質問</h2>
+    <details open><summary>JSON整形とは何ですか？</summary><p>JSON整形（フォーマット）とは、読みづらい1行のJSONテキストを、インデントと改行を使って見やすく整理することです。APIのレスポンスやログのデバッグに役立ちます。</p></details>
+    <details><summary>入力したデータは安全ですか？</summary><p>はい。このツールはすべての処理をブラウザ内で行います。入力したJSONデータがサーバーに送信されることは一切ありません。</p></details>
+    <details><summary>どんなJSONでも整形できますか？</summary><p>有効なJSON形式（RFC 8259準拠）であれば整形できます。構文エラーがある場合はエラーメッセージが表示されます。</p></details>
+    <details><summary>圧縮とはどういう機能ですか？</summary><p>改行・スペースをすべて取り除き、JSONを1行に圧縮します。APIリクエストのボディやデータ転送量の削減に使用します。</p></details>
+  </div>
+
+  <div class="ad-slot"><!-- Google AdSense 728x90 bottom --><span>広告</span></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+  <p>&copy; 2026 JSONフリー &nbsp;|&nbsp; <a href="privacy.html">プライバシーポリシー</a> &nbsp;|&nbsp; <a href="terms.html">利用規約</a></p>
+  <p style="margin-top:6px">関連ツール: <a href="https://qrfree.pages.dev/">QRコード作成</a></p>
+</footer>
+
+<script>
+let debounceTimer;
+
+function getIndent() {
+  const v = document.getElementById('indent').value;
+  return v === 'tab' ? '\t' : parseInt(v, 10);
+}
+
+function onInput() {
+  clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(() => validateInput(), 300);
+}
+
+function validateInput() {
+  const raw = document.getElementById('input').value.trim();
+  const inStatus = document.getElementById('in-status');
+  const errMsg = document.getElementById('err-msg');
+  const inp = document.getElementById('input');
+
+  if (!raw) {
+    inStatus.textContent = '待機中'; inStatus.className = 'status empty';
+    errMsg.textContent = ''; inp.classList.remove('error'); return;
+  }
+  try {
+    JSON.parse(raw);
+    inStatus.textContent = '✓ 有効'; inStatus.className = 'status ok';
+    errMsg.textContent = ''; inp.classList.remove('error');
+  } catch(e) {
+    inStatus.textContent = '✗ エラー'; inStatus.className = 'status err';
+    errMsg.textContent = e.message; inp.classList.add('error');
+  }
+}
+
+function formatJSON() {
+  const raw = document.getElementById('input').value.trim();
+  const out = document.getElementById('output');
+  const outStatus = document.getElementById('out-status');
+  if (!raw) return;
+  try {
+    const parsed = JSON.parse(raw);
+    out.value = JSON.stringify(parsed, null, getIndent());
+    outStatus.textContent = '✓ 整形完了'; outStatus.className = 'status ok';
+  } catch(e) {
+    out.value = '';
+    outStatus.textContent = '✗ 失敗'; outStatus.className = 'status err';
+    showToast('JSON構文エラー: ' + e.message);
+  }
+}
+
+function minifyJSON() {
+  const raw = document.getElementById('input').value.trim();
+  const out = document.getElementById('output');
+  const outStatus = document.getElementById('out-status');
+  if (!raw) return;
+  try {
+    out.value = JSON.stringify(JSON.parse(raw));
+    outStatus.textContent = '✓ 圧縮完了'; outStatus.className = 'status ok';
+  } catch(e) {
+    showToast('JSON構文エラー: ' + e.message);
+  }
+}
+
+function copyOutput() {
+  const v = document.getElementById('output').value;
+  if (!v) { showToast('出力がありません'); return; }
+  navigator.clipboard.writeText(v).then(() => showToast('コピーしました！'));
+}
+
+function clearAll() {
+  document.getElementById('input').value = '';
+  document.getElementById('output').value = '';
+  document.getElementById('in-status').textContent = '待機中';
+  document.getElementById('in-status').className = 'status empty';
+  document.getElementById('out-status').textContent = '—';
+  document.getElementById('out-status').className = 'status empty';
+  document.getElementById('err-msg').textContent = '';
+  document.getElementById('input').classList.remove('error');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+</script>
+</body>
+</html>
