@@ -52,6 +52,7 @@ footer a{color:var(--primary);text-decoration:none}
 .toast.show{opacity:1}
 @media(max-width:640px){.editor-wrap{grid-template-columns:1fr}.features{grid-template-columns:repeat(2,1fr)}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"JSONフリー","description":"JSONデータを整形・検証・圧縮。無料登録不要","applicationCategory":"UtilitiesApplication","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}</script>
 </head>
 <body>
 <header>
@@ -210,5 +211,6 @@ function showToast(msg) {
   setTimeout(() => t.classList.remove('show'), 2200);
 }
 </script>
+<p style="text-align:center;padding:12px;font-size:.85rem;">関連: <a href="https://qrtool-topaz.vercel.app">QRフリー</a> | <a href="https://shindan-shirakokun.vercel.app">しらこくん診断</a></p>
 </body>
 </html>
